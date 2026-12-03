@@ -23,6 +23,7 @@ class AppTheme {
         bodyMedium: AppTextStyles.body(),
       ),
       dividerColor: AppColors.hairline,
+      dividerTheme: const DividerThemeData(color: AppColors.hairline, thickness: 0.5, space: 1),
       scrollbarTheme: ScrollbarThemeData(
         thumbColor: WidgetStateProperty.all(AppColors.hairlineStrong),
       ),

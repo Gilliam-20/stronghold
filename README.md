@@ -1,3 +1,35 @@
+# STRONGHOLD
+
+Two apps in one Flutter Web build:
+
+| Route  | What it is |
+|--------|------------|
+| `/`    | **Stronghold social**: a photo-sharing social app built around motivation |
+| `/gym` | The original STRONGHOLD Athletic gym marketing site (below) |
+
+## Stronghold social (`lib/app/modules/social/`)
+
+A social feed in the familiar photo-app shape, with everything pointed at
+motivation and habit-building:
+
+- **Home feed**: story tray, *Today's Fuel* daily quote with a one-tap check-in
+  that builds your streak, posts (photo/carousel, quote cards, milestone "wins"),
+  double-tap to **fuel** (the like), comments, share to DMs, save, "Suggested for your goals".
+- **Stories**: full-screen viewer with progress bars, tap to step, hold to pause,
+  swipe down to close, reply with encouragement.
+- **Explore**: search people/goals/#tags, category chips, mosaic grid.
+- **Sparks**: full-screen vertical posts (photo + quote, slow push-in).
+- **Create**: Photo (up to 5 → carousel), Quote (pick a background) or Win
+  ("Day 12 of 30"), with an optional "also add to my story".
+- **Activity**: fuel, comments, follows, mentions, plus streak milestones.
+- **Messages**: accountability partners row, threads, quick prompts, shared posts.
+- **Profile**: stats, streak badge and 14-day streak strip, "Currently chasing" goals,
+  highlights, Posts / Sparks / Saved tabs, edit profile.
+
+All data is in-memory seed content in `SocialRepository`; `SocialController`
+holds the live state. Swap the repository for a real backend without touching UI.
+Phones get a bottom tab bar, wider screens get a left rail.
+
 # STRONGHOLD Athletic — Gym Marketing Site
 
 Flutter Web build for a fictional Nairobi gym ("STRONGHOLD," Peponi Road,

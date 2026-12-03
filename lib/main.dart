@@ -26,7 +26,7 @@ class StrongholdApp extends StatelessWidget {
       title: 'Stronghold',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.app,
       getPages: AppPages.routes,
       scrollBehavior: const _NoGlowScrollBehavior(),
     );
