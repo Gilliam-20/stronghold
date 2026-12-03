@@ -61,12 +61,23 @@ class _StoryViewerViewState extends State<StoryViewerView> with SingleTickerProv
         if (st == AnimationStatus.completed) _next();
       });
     _replyFocus.addListener(() => _replyFocus.hasFocus ? _progress.stop() : _progress.forward());
-    _startAtFirstUnseen();
+    _i = _firstUnseenIndex();
+    // Marking a story seen updates reactive state that the story tray and
+    // avatar rings (Obx) listen to. Doing that while this route is still
+    // being built throws "setState() called during build", so start
+    // playback once the first frame is done.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _play();
+    });
+  }
+
+  int _firstUnseenIndex() {
+    final idx = _group.stories.indexWhere((s) => !_s.seenStories.contains(s.id));
+    return idx == -1 ? 0 : idx;
   }
 
   void _startAtFirstUnseen() {
-    final idx = _group.stories.indexWhere((s) => !_s.seenStories.contains(s.id));
-    _i = idx == -1 ? 0 : idx;
+    _i = _firstUnseenIndex();
     _play();
   }
 

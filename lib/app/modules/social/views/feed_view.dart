@@ -139,7 +139,7 @@ class StoryTray extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Get.find<SocialController>();
     return SizedBox(
-      height: 112,
+      height: 122,
       child: Obx(() {
         final groups = s.orderedStoryGroups;
         final hasMine = s.myStories.isNotEmpty;
